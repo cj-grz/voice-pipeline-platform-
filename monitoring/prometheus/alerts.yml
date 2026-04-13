@@ -1,0 +1,45 @@
+groups:
+  - name: voice_pipeline
+    rules:
+      - alert: HighErrorRate
+        expr: rate(voice_call_errors_total[5m]) / rate(voice_calls_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High call error rate detected"
+          description: "Error rate is {{ $value | humanizePercentage }} over the last 5 minutes"
+
+      - alert: HighCallLatency
+        expr: histogram_quantile(0.95, rate(voice_call_duration_seconds_bucket[5m])) > 30
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High call latency detected"
+          description: "95th percentile call duration is {{ $value }}s"
+
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service {{ $labels.job }} is down"
+
+      - alert: HighConcurrentCalls
+        expr: voice_calls_active > 40
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High number of concurrent calls"
+          description: "{{ $value }} calls currently active for tenant {{ $labels.tenant }}"
+
+      - alert: NoCallsProcessed
+        expr: rate(voice_calls_total[15m]) == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No calls processed in the last 15 minutes"

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: voice-pipeline
+  labels:
+    app.kubernetes.io/part-of: voice-pipeline
+data:
+  DATABASE_HOST: "postgres.voice-pipeline.svc.cluster.local"
+  DATABASE_PORT: "5432"
+  DATABASE_NAME: "voicepipeline"
+  REDIS_URL: "redis://redis.voice-pipeline.svc.cluster.local:6379/0"
+  LOG_LEVEL: "info"
+  MAX_CONCURRENT_CALLS_DEFAULT: "50"

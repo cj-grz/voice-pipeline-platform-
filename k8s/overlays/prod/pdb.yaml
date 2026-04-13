@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: call-processor
+  namespace: voice-pipeline
+  labels:
+    app.kubernetes.io/name: call-processor
+    app.kubernetes.io/part-of: voice-pipeline
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: call-processor

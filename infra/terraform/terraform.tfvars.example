@@ -1,0 +1,9 @@
+region         = "us-east-1"
+environment    = "dev"
+project_name   = "voice-pipeline"
+db_username    = "postgres"
+db_password    = "change-me-to-a-strong-password"
+key_pair_name  = "my-key-pair"
+instance_type  = "t2.micro"
+allowed_ssh_cidr = ["YOUR_IP/32"]
+github_repo    = "user/voice-pipeline-platform"
